@@ -26,12 +26,12 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <summary>The audiobooks property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Spotify.OpenApiClient.Models.AudiobookObject>? Audiobooks { get => _explicitNullValueAudiobooks; set { _explicitNullValueAudiobooks = value; AdditionalData?.Remove("audiobooks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("audiobooks"); else _explicitNullProperties?.Remove("audiobooks"); } }
-        private List<global::Soenneker.Spotify.OpenApiClient.Models.AudiobookObject>? _explicitNullValueAudiobooks = default!;
+        public List<global::Soenneker.Spotify.OpenApiClient.Models.ManyAudiobooksResponseAudiobooksItem>? Audiobooks { get => _explicitNullValueAudiobooks; set { _explicitNullValueAudiobooks = value; AdditionalData?.Remove("audiobooks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("audiobooks"); else _explicitNullProperties?.Remove("audiobooks"); } }
+        private List<global::Soenneker.Spotify.OpenApiClient.Models.ManyAudiobooksResponseAudiobooksItem>? _explicitNullValueAudiobooks = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Spotify.OpenApiClient.Models.AudiobookObject> Audiobooks { get => _explicitNullValueAudiobooks; set { _explicitNullValueAudiobooks = value; AdditionalData?.Remove("audiobooks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("audiobooks"); else _explicitNullProperties?.Remove("audiobooks"); } }
-        private List<global::Soenneker.Spotify.OpenApiClient.Models.AudiobookObject> _explicitNullValueAudiobooks = default!;
+        public List<global::Soenneker.Spotify.OpenApiClient.Models.ManyAudiobooksResponseAudiobooksItem> Audiobooks { get => _explicitNullValueAudiobooks; set { _explicitNullValueAudiobooks = value; AdditionalData?.Remove("audiobooks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("audiobooks"); else _explicitNullProperties?.Remove("audiobooks"); } }
+        private List<global::Soenneker.Spotify.OpenApiClient.Models.ManyAudiobooksResponseAudiobooksItem> _explicitNullValueAudiobooks = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Spotify.OpenApiClient.Models.ManyAudiobooksResponse"/> and sets the default values.
@@ -58,7 +58,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "audiobooks", n => { Audiobooks = n.GetCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.AudiobookObject>(global::Soenneker.Spotify.OpenApiClient.Models.AudiobookObject.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "audiobooks", n => { Audiobooks = n.GetCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.ManyAudiobooksResponseAudiobooksItem>(global::Soenneker.Spotify.OpenApiClient.Models.ManyAudiobooksResponseAudiobooksItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -68,7 +68,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.AudiobookObject>("audiobooks", Audiobooks);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.ManyAudiobooksResponseAudiobooksItem>("audiobooks", Audiobooks);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -23,6 +23,8 @@ namespace Soenneker.Spotify.OpenApiClient.Models
             else if (parseNode.GetChildNode("description") is { } nullNodeDescription && nullNodeDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Description = null;
             if (parseNode.GetChildNode("external_urls") is null) { _explicitNullValueExternalUrls = default!; _explicitNullProperties?.Remove("external_urls"); }
             else if (parseNode.GetChildNode("external_urls") is { } nullNodeExternalUrls && nullNodeExternalUrls.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExternalUrls = null;
+            if (parseNode.GetChildNode("followers") is null) { _explicitNullValueFollowers = default!; _explicitNullProperties?.Remove("followers"); }
+            else if (parseNode.GetChildNode("followers") is { } nullNodeFollowers && nullNodeFollowers.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Followers = null;
             if (parseNode.GetChildNode("href") is null) { _explicitNullValueHref = default!; _explicitNullProperties?.Remove("href"); }
             else if (parseNode.GetChildNode("href") is { } nullNodeHref && nullNodeHref.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Href = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
@@ -35,6 +37,8 @@ namespace Soenneker.Spotify.OpenApiClient.Models
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("owner") is null) { _explicitNullValueOwner = default!; _explicitNullProperties?.Remove("owner"); }
             else if (parseNode.GetChildNode("owner") is { } nullNodeOwner && nullNodeOwner.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Owner = null;
+            if (parseNode.GetChildNode("primary_color") is null) { _explicitNullValuePrimaryColor = default!; _explicitNullProperties?.Remove("primary_color"); }
+            else if (parseNode.GetChildNode("primary_color") is { } nullNodePrimaryColor && nullNodePrimaryColor.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PrimaryColor = null;
             if (parseNode.GetChildNode("public") is null) { _explicitNullValuePublic = default!; _explicitNullProperties?.Remove("public"); }
             else if (parseNode.GetChildNode("public") is { } nullNodePublic && nullNodePublic.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Public = null;
             if (parseNode.GetChildNode("snapshot_id") is null) { _explicitNullValueSnapshotId = default!; _explicitNullProperties?.Remove("snapshot_id"); }
@@ -72,6 +76,16 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         public global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectExternalUrls ExternalUrls { get => _explicitNullValueExternalUrls; set { _explicitNullValueExternalUrls = value; AdditionalData?.Remove("external_urls"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_urls"); else _explicitNullProperties?.Remove("external_urls"); } }
         private global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectExternalUrls _explicitNullValueExternalUrls = default!;
 #endif
+        /// <summary>The followers property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Spotify.OpenApiClient.Models.FollowersObject? Followers { get => _explicitNullValueFollowers; set { _explicitNullValueFollowers = value; AdditionalData?.Remove("followers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("followers"); else _explicitNullProperties?.Remove("followers"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.FollowersObject? _explicitNullValueFollowers = default!;
+#nullable restore
+#else
+        public global::Soenneker.Spotify.OpenApiClient.Models.FollowersObject Followers { get => _explicitNullValueFollowers; set { _explicitNullValueFollowers = value; AdditionalData?.Remove("followers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("followers"); else _explicitNullProperties?.Remove("followers"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.FollowersObject _explicitNullValueFollowers = default!;
+#endif
         /// <summary>A link to the Web API endpoint providing full details of the playlist.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -102,7 +116,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         public List<global::Soenneker.Spotify.OpenApiClient.Models.ImageObject> Images { get => _explicitNullValueImages; set { _explicitNullValueImages = value; AdditionalData?.Remove("images"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("images"); else _explicitNullProperties?.Remove("images"); } }
         private List<global::Soenneker.Spotify.OpenApiClient.Models.ImageObject> _explicitNullValueImages = default!;
 #endif
-        /// <summary>The items of the playlist. _**Note**: This field is only available for playlists owned by the current user or playlists the user is a collaborator of._</summary>
+        /// <summary>The items of the playlist, when accessible. Omitted for Spotify-owned editorial playlists.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectItems? Items { get => _explicitNullValueItems; set { _explicitNullValueItems = value; AdditionalData?.Remove("items"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("items"); else _explicitNullProperties?.Remove("items"); } }
@@ -131,6 +145,16 @@ namespace Soenneker.Spotify.OpenApiClient.Models
 #else
         public global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectOwner Owner { get => _explicitNullValueOwner; set { _explicitNullValueOwner = value; AdditionalData?.Remove("owner"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("owner"); else _explicitNullProperties?.Remove("owner"); } }
         private global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectOwner _explicitNullValueOwner = default!;
+#endif
+        /// <summary>The playlist&apos;s primary color, if set.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PrimaryColor { get => _explicitNullValuePrimaryColor; set { _explicitNullValuePrimaryColor = value; AdditionalData?.Remove("primary_color"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("primary_color"); else _explicitNullProperties?.Remove("primary_color"); } }
+        private string? _explicitNullValuePrimaryColor = default!;
+#nullable restore
+#else
+        public string PrimaryColor { get => _explicitNullValuePrimaryColor; set { _explicitNullValuePrimaryColor = value; AdditionalData?.Remove("primary_color"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("primary_color"); else _explicitNullProperties?.Remove("primary_color"); } }
+        private string _explicitNullValuePrimaryColor = default!;
 #endif
         /// <summary>The playlist&apos;s public/private status (if it is added to the user&apos;s profile): `true` the playlist is public, `false` the playlist is private, `null` the playlist status is not relevant. For more about public/private status, see [Working with Playlists](/documentation/web-api/concepts/playlists)</summary>
         public bool? Public { get => _explicitNullValuePublic; set { _explicitNullValuePublic = value; AdditionalData?.Remove("public"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("public"); else _explicitNullProperties?.Remove("public"); } }
@@ -199,17 +223,19 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(16)
             {
                 { "collaborative", n => { Collaborative = n.GetBoolValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "external_urls", n => { ExternalUrls = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectExternalUrls>(global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectExternalUrls.CreateFromDiscriminatorValue); } },
+                { "followers", n => { Followers = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.FollowersObject>(global::Soenneker.Spotify.OpenApiClient.Models.FollowersObject.CreateFromDiscriminatorValue); } },
                 { "href", n => { Href = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "images", n => { Images = n.GetCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.ImageObject>(global::Soenneker.Spotify.OpenApiClient.Models.ImageObject.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "items", n => { Items = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectItems>(global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectItems.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "owner", n => { Owner = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectOwner>(global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectOwner.CreateFromDiscriminatorValue); } },
+                { "primary_color", n => { PrimaryColor = n.GetStringValue(); } },
                 { "public", n => { Public = n.GetBoolValue(); } },
                 { "snapshot_id", n => { SnapshotId = n.GetStringValue(); } },
                 { "tracks", n => { Tracks = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectTracks>(global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectTracks.CreateFromDiscriminatorValue); } },
@@ -227,12 +253,14 @@ namespace Soenneker.Spotify.OpenApiClient.Models
             writer.WriteBoolValue("collaborative", Collaborative);
             writer.WriteStringValue("description", Description);
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectExternalUrls>("external_urls", ExternalUrls);
+            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.FollowersObject>("followers", Followers);
             writer.WriteStringValue("href", Href);
             writer.WriteStringValue("id", Id);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.ImageObject>("images", Images);
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectItems>("items", Items);
             writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectOwner>("owner", Owner);
+            writer.WriteStringValue("primary_color", PrimaryColor);
             writer.WriteBoolValue("public", Public);
             writer.WriteStringValue("snapshot_id", SnapshotId);
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObjectTracks>("tracks", Tracks);

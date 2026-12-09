@@ -25,8 +25,12 @@ namespace Soenneker.Spotify.OpenApiClient.Models
             else if (parseNode.GetChildNode("is_local") is { } nullNodeIsLocal && nullNodeIsLocal.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsLocal = null;
             if (parseNode.GetChildNode("item") is null) { _explicitNullValueItem = default!; _explicitNullProperties?.Remove("item"); }
             else if (parseNode.GetChildNode("item") is { } nullNodeItem && nullNodeItem.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Item = null;
+            if (parseNode.GetChildNode("primary_color") is null) { _explicitNullValuePrimaryColor = default!; _explicitNullProperties?.Remove("primary_color"); }
+            else if (parseNode.GetChildNode("primary_color") is { } nullNodePrimaryColor && nullNodePrimaryColor.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PrimaryColor = null;
             if (parseNode.GetChildNode("track") is null) { _explicitNullValueTrack = default!; _explicitNullProperties?.Remove("track"); }
             else if (parseNode.GetChildNode("track") is { } nullNodeTrack && nullNodeTrack.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Track = null;
+            if (parseNode.GetChildNode("video_thumbnail") is null) { _explicitNullValueVideoThumbnail = default!; _explicitNullProperties?.Remove("video_thumbnail"); }
+            else if (parseNode.GetChildNode("video_thumbnail") is { } nullNodeVideoThumbnail && nullNodeVideoThumbnail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VideoThumbnail = null;
         }
 
         /// <summary>The date and time the track or episode was added. _**Note**: some very old playlists may return `null` in this field._</summary>
@@ -47,7 +51,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <summary>Whether this track or episode is a [local file](/documentation/web-api/concepts/playlists/#local-files) or not.</summary>
         public bool? IsLocal { get => _explicitNullValueIsLocal; set { _explicitNullValueIsLocal = value; AdditionalData?.Remove("is_local"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_local"); else _explicitNullProperties?.Remove("is_local"); } }
         private bool? _explicitNullValueIsLocal = default!;
-        /// <summary>Information about the track or episode.</summary>
+        /// <summary>Information about the track or episode, or `null` if unavailable.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItem? Item { get => _explicitNullValueItem; set { _explicitNullValueItem = value; AdditionalData?.Remove("item"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("item"); else _explicitNullProperties?.Remove("item"); } }
@@ -56,6 +60,16 @@ namespace Soenneker.Spotify.OpenApiClient.Models
 #else
         public global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItem Item { get => _explicitNullValueItem; set { _explicitNullValueItem = value; AdditionalData?.Remove("item"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("item"); else _explicitNullProperties?.Remove("item"); } }
         private global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItem _explicitNullValueItem = default!;
+#endif
+        /// <summary>The primary color set for this playlist entry, if any.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PrimaryColor { get => _explicitNullValuePrimaryColor; set { _explicitNullValuePrimaryColor = value; AdditionalData?.Remove("primary_color"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("primary_color"); else _explicitNullProperties?.Remove("primary_color"); } }
+        private string? _explicitNullValuePrimaryColor = default!;
+#nullable restore
+#else
+        public string PrimaryColor { get => _explicitNullValuePrimaryColor; set { _explicitNullValuePrimaryColor = value; AdditionalData?.Remove("primary_color"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("primary_color"); else _explicitNullProperties?.Remove("primary_color"); } }
+        private string _explicitNullValuePrimaryColor = default!;
 #endif
         /// <summary>**Deprecated:** Use `item` instead. Information about the track or episode.</summary>
         [Obsolete("")]
@@ -67,6 +81,16 @@ namespace Soenneker.Spotify.OpenApiClient.Models
 #else
         public global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectTrack Track { get => _explicitNullValueTrack; set { _explicitNullValueTrack = value; AdditionalData?.Remove("track"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("track"); else _explicitNullProperties?.Remove("track"); } }
         private global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectTrack _explicitNullValueTrack = default!;
+#endif
+        /// <summary>Video thumbnail information for this playlist entry.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectVideoThumbnail? VideoThumbnail { get => _explicitNullValueVideoThumbnail; set { _explicitNullValueVideoThumbnail = value; AdditionalData?.Remove("video_thumbnail"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("video_thumbnail"); else _explicitNullProperties?.Remove("video_thumbnail"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectVideoThumbnail? _explicitNullValueVideoThumbnail = default!;
+#nullable restore
+#else
+        public global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectVideoThumbnail VideoThumbnail { get => _explicitNullValueVideoThumbnail; set { _explicitNullValueVideoThumbnail = value; AdditionalData?.Remove("video_thumbnail"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("video_thumbnail"); else _explicitNullProperties?.Remove("video_thumbnail"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectVideoThumbnail _explicitNullValueVideoThumbnail = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObject"/> and sets the default values.
@@ -91,13 +115,15 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "added_at", n => { AddedAt = n.GetDateTimeOffsetValue(); } },
                 { "added_by", n => { AddedBy = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectAddedBy>(global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectAddedBy.CreateFromDiscriminatorValue); } },
                 { "is_local", n => { IsLocal = n.GetBoolValue(); } },
                 { "item", n => { Item = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItem>(global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItem.CreateFromDiscriminatorValue); } },
+                { "primary_color", n => { PrimaryColor = n.GetStringValue(); } },
                 { "track", n => { Track = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectTrack>(global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectTrack.CreateFromDiscriminatorValue); } },
+                { "video_thumbnail", n => { VideoThumbnail = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectVideoThumbnail>(global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectVideoThumbnail.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -111,7 +137,9 @@ namespace Soenneker.Spotify.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectAddedBy>("added_by", AddedBy);
             writer.WriteBoolValue("is_local", IsLocal);
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItem>("item", Item);
+            writer.WriteStringValue("primary_color", PrimaryColor);
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectTrack>("track", Track);
+            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectVideoThumbnail>("video_thumbnail", VideoThumbnail);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

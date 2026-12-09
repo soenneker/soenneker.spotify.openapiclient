@@ -26,12 +26,12 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <summary>The albums property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Spotify.OpenApiClient.Models.AlbumObject>? Albums { get => _explicitNullValueAlbums; set { _explicitNullValueAlbums = value; AdditionalData?.Remove("albums"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("albums"); else _explicitNullProperties?.Remove("albums"); } }
-        private List<global::Soenneker.Spotify.OpenApiClient.Models.AlbumObject>? _explicitNullValueAlbums = default!;
+        public List<global::Soenneker.Spotify.OpenApiClient.Models.ManyAlbumsResponseAlbumsItem>? Albums { get => _explicitNullValueAlbums; set { _explicitNullValueAlbums = value; AdditionalData?.Remove("albums"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("albums"); else _explicitNullProperties?.Remove("albums"); } }
+        private List<global::Soenneker.Spotify.OpenApiClient.Models.ManyAlbumsResponseAlbumsItem>? _explicitNullValueAlbums = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Spotify.OpenApiClient.Models.AlbumObject> Albums { get => _explicitNullValueAlbums; set { _explicitNullValueAlbums = value; AdditionalData?.Remove("albums"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("albums"); else _explicitNullProperties?.Remove("albums"); } }
-        private List<global::Soenneker.Spotify.OpenApiClient.Models.AlbumObject> _explicitNullValueAlbums = default!;
+        public List<global::Soenneker.Spotify.OpenApiClient.Models.ManyAlbumsResponseAlbumsItem> Albums { get => _explicitNullValueAlbums; set { _explicitNullValueAlbums = value; AdditionalData?.Remove("albums"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("albums"); else _explicitNullProperties?.Remove("albums"); } }
+        private List<global::Soenneker.Spotify.OpenApiClient.Models.ManyAlbumsResponseAlbumsItem> _explicitNullValueAlbums = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Spotify.OpenApiClient.Models.ManyAlbumsResponse"/> and sets the default values.
@@ -58,7 +58,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "albums", n => { Albums = n.GetCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.AlbumObject>(global::Soenneker.Spotify.OpenApiClient.Models.AlbumObject.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "albums", n => { Albums = n.GetCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.ManyAlbumsResponseAlbumsItem>(global::Soenneker.Spotify.OpenApiClient.Models.ManyAlbumsResponseAlbumsItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -68,7 +68,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.AlbumObject>("albums", Albums);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.ManyAlbumsResponseAlbumsItem>("albums", Albums);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

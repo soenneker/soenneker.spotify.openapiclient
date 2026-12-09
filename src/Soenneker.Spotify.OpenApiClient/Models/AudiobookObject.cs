@@ -71,7 +71,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         public List<global::Soenneker.Spotify.OpenApiClient.Models.AuthorObject> Authors { get => _explicitNullValueAuthors; set { _explicitNullValueAuthors = value; AdditionalData?.Remove("authors"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("authors"); else _explicitNullProperties?.Remove("authors"); } }
         private List<global::Soenneker.Spotify.OpenApiClient.Models.AuthorObject> _explicitNullValueAuthors = default!;
 #endif
-        /// <summary>A list of the countries in which the audiobook can be played, identified by their [ISO 3166-1 alpha-2](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.</summary>
+        /// <summary>A list of the countries in which the audiobook can be played, identified by their [ISO 3166-1 alpha-2](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.This field may be omitted when the request includes a `market` filter.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

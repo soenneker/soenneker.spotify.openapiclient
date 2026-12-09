@@ -26,12 +26,12 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <summary>The chapters property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Spotify.OpenApiClient.Models.ChapterObject>? Chapters { get => _explicitNullValueChapters; set { _explicitNullValueChapters = value; AdditionalData?.Remove("chapters"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("chapters"); else _explicitNullProperties?.Remove("chapters"); } }
-        private List<global::Soenneker.Spotify.OpenApiClient.Models.ChapterObject>? _explicitNullValueChapters = default!;
+        public List<global::Soenneker.Spotify.OpenApiClient.Models.ManyChaptersResponseChaptersItem>? Chapters { get => _explicitNullValueChapters; set { _explicitNullValueChapters = value; AdditionalData?.Remove("chapters"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("chapters"); else _explicitNullProperties?.Remove("chapters"); } }
+        private List<global::Soenneker.Spotify.OpenApiClient.Models.ManyChaptersResponseChaptersItem>? _explicitNullValueChapters = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Spotify.OpenApiClient.Models.ChapterObject> Chapters { get => _explicitNullValueChapters; set { _explicitNullValueChapters = value; AdditionalData?.Remove("chapters"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("chapters"); else _explicitNullProperties?.Remove("chapters"); } }
-        private List<global::Soenneker.Spotify.OpenApiClient.Models.ChapterObject> _explicitNullValueChapters = default!;
+        public List<global::Soenneker.Spotify.OpenApiClient.Models.ManyChaptersResponseChaptersItem> Chapters { get => _explicitNullValueChapters; set { _explicitNullValueChapters = value; AdditionalData?.Remove("chapters"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("chapters"); else _explicitNullProperties?.Remove("chapters"); } }
+        private List<global::Soenneker.Spotify.OpenApiClient.Models.ManyChaptersResponseChaptersItem> _explicitNullValueChapters = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Spotify.OpenApiClient.Models.ManyChaptersResponse"/> and sets the default values.
@@ -58,7 +58,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "chapters", n => { Chapters = n.GetCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.ChapterObject>(global::Soenneker.Spotify.OpenApiClient.Models.ChapterObject.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "chapters", n => { Chapters = n.GetCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.ManyChaptersResponseChaptersItem>(global::Soenneker.Spotify.OpenApiClient.Models.ManyChaptersResponseChaptersItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -68,7 +68,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.ChapterObject>("chapters", Chapters);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.ManyChaptersResponseChaptersItem>("chapters", Chapters);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

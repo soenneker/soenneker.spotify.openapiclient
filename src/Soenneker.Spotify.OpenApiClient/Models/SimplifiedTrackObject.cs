@@ -37,12 +37,8 @@ namespace Soenneker.Spotify.OpenApiClient.Models
             else if (parseNode.GetChildNode("is_local") is { } nullNodeIsLocal && nullNodeIsLocal.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsLocal = null;
             if (parseNode.GetChildNode("is_playable") is null) { _explicitNullValueIsPlayable = default!; _explicitNullProperties?.Remove("is_playable"); }
             else if (parseNode.GetChildNode("is_playable") is { } nullNodeIsPlayable && nullNodeIsPlayable.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsPlayable = null;
-            if (parseNode.GetChildNode("linked_from") is null) { _explicitNullValueLinkedFrom = default!; _explicitNullProperties?.Remove("linked_from"); }
-            else if (parseNode.GetChildNode("linked_from") is { } nullNodeLinkedFrom && nullNodeLinkedFrom.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LinkedFrom = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
-            if (parseNode.GetChildNode("preview_url") is null) { _explicitNullValuePreviewUrl = default!; _explicitNullProperties?.Remove("preview_url"); }
-            else if (parseNode.GetChildNode("preview_url") is { } nullNodePreviewUrl && nullNodePreviewUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviewUrl = null;
             if (parseNode.GetChildNode("restrictions") is null) { _explicitNullValueRestrictions = default!; _explicitNullProperties?.Remove("restrictions"); }
             else if (parseNode.GetChildNode("restrictions") is { } nullNodeRestrictions && nullNodeRestrictions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Restrictions = null;
             if (parseNode.GetChildNode("track_number") is null) { _explicitNullValueTrackNumber = default!; _explicitNullProperties?.Remove("track_number"); }
@@ -121,17 +117,6 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <summary>Part of the response when [Track Relinking](/documentation/web-api/concepts/track-relinking/) is applied. If `true`, the track is playable in the given market. Otherwise `false`.</summary>
         public bool? IsPlayable { get => _explicitNullValueIsPlayable; set { _explicitNullValueIsPlayable = value; AdditionalData?.Remove("is_playable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_playable"); else _explicitNullProperties?.Remove("is_playable"); } }
         private bool? _explicitNullValueIsPlayable = default!;
-        /// <summary>Part of the response when [Track Relinking](/documentation/web-api/concepts/track-relinking/) is applied and is only part of the response if the track linking, in fact, exists. The requested track has been replaced with a different track. The track in the `linked_from` object contains information about the originally requested track.</summary>
-        [Obsolete("")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedTrackObjectLinkedFrom? LinkedFrom { get => _explicitNullValueLinkedFrom; set { _explicitNullValueLinkedFrom = value; AdditionalData?.Remove("linked_from"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("linked_from"); else _explicitNullProperties?.Remove("linked_from"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedTrackObjectLinkedFrom? _explicitNullValueLinkedFrom = default!;
-#nullable restore
-#else
-        public global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedTrackObjectLinkedFrom LinkedFrom { get => _explicitNullValueLinkedFrom; set { _explicitNullValueLinkedFrom = value; AdditionalData?.Remove("linked_from"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("linked_from"); else _explicitNullProperties?.Remove("linked_from"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedTrackObjectLinkedFrom _explicitNullValueLinkedFrom = default!;
-#endif
         /// <summary>The name of the track.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -141,17 +126,6 @@ namespace Soenneker.Spotify.OpenApiClient.Models
 #else
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
-#endif
-        /// <summary>A URL to a 30 second preview (MP3 format) of the track.</summary>
-        [Obsolete("")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PreviewUrl { get => _explicitNullValuePreviewUrl; set { _explicitNullValuePreviewUrl = value; AdditionalData?.Remove("preview_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preview_url"); else _explicitNullProperties?.Remove("preview_url"); } }
-        private string? _explicitNullValuePreviewUrl = default!;
-#nullable restore
-#else
-        public string PreviewUrl { get => _explicitNullValuePreviewUrl; set { _explicitNullValuePreviewUrl = value; AdditionalData?.Remove("preview_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preview_url"); else _explicitNullProperties?.Remove("preview_url"); } }
-        private string _explicitNullValuePreviewUrl = default!;
 #endif
         /// <summary>Included in the response when a content restriction is applied.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -209,7 +183,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "artists", n => { Artists = n.GetCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedArtistObject>(global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedArtistObject.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "available_markets", n => { AvailableMarkets = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -221,9 +195,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "is_local", n => { IsLocal = n.GetBoolValue(); } },
                 { "is_playable", n => { IsPlayable = n.GetBoolValue(); } },
-                { "linked_from", n => { LinkedFrom = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedTrackObjectLinkedFrom>(global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedTrackObjectLinkedFrom.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "preview_url", n => { PreviewUrl = n.GetStringValue(); } },
                 { "restrictions", n => { Restrictions = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedTrackObjectRestrictions>(global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedTrackObjectRestrictions.CreateFromDiscriminatorValue); } },
                 { "track_number", n => { TrackNumber = n.GetIntValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
@@ -247,9 +219,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("is_local", IsLocal);
             writer.WriteBoolValue("is_playable", IsPlayable);
-            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedTrackObjectLinkedFrom>("linked_from", LinkedFrom);
             writer.WriteStringValue("name", Name);
-            writer.WriteStringValue("preview_url", PreviewUrl);
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedTrackObjectRestrictions>("restrictions", Restrictions);
             writer.WriteIntValue("track_number", TrackNumber);
             writer.WriteStringValue("type", Type);

@@ -68,7 +68,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         public List<global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedArtistObject> Artists { get => _explicitNullValueArtists; set { _explicitNullValueArtists = value; AdditionalData?.Remove("artists"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("artists"); else _explicitNullProperties?.Remove("artists"); } }
         private List<global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedArtistObject> _explicitNullValueArtists = default!;
 #endif
-        /// <summary>The markets in which the album is available: [ISO 3166-1 alpha-2 country codes](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). _**NOTE**: an album is considered available in a market when at least 1 of its tracks is available in that market._</summary>
+        /// <summary>The markets in which the album is available: [ISO 3166-1 alpha-2 country codes](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). _**NOTE**: an album is considered available in a market when at least 1 of its tracks is available in that market._This field may be omitted when the request includes a `market` filter.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -155,7 +155,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <summary>The number of tracks in the album.</summary>
         public int? TotalTracks { get => _explicitNullValueTotalTracks; set { _explicitNullValueTotalTracks = value; AdditionalData?.Remove("total_tracks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total_tracks"); else _explicitNullProperties?.Remove("total_tracks"); } }
         private int? _explicitNullValueTotalTracks = default!;
-        /// <summary>The object type.</summary>
+        /// <summary>The type property</summary>
         public global::Soenneker.Spotify.OpenApiClient.Models.AlbumType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.Spotify.OpenApiClient.Models.AlbumType? _explicitNullValueType = default!;
         /// <summary>The [Spotify URI](/documentation/web-api/concepts/spotify-uris-ids) for the album.</summary>

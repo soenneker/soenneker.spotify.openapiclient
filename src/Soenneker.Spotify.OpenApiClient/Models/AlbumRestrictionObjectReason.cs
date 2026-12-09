@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Spotify.OpenApiClient.Models
 {
-    /// <summary>The reason for the restriction. Albums may be restricted if the content is not available in a given market, to the user&apos;s subscription type, or when the user&apos;s account is set to not play explicit content.Additional reasons may be added in the future.</summary>
+    /// <summary>Albums may be restricted by market, subscription type, or explicit-content settings. `age_verification_required` means age verification is needed; `payment_required` means payment is needed to play the album.Additional reasons may be added in the future.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum AlbumRestrictionObjectReason
     {
@@ -18,6 +18,14 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         [EnumMember(Value = "explicit")]
         #pragma warning disable CS1591
         ExplicitValue,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "age_verification_required")]
+        #pragma warning disable CS1591
+        AgeVerificationRequired,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "payment_required")]
+        #pragma warning disable CS1591
+        PaymentRequired,
         #pragma warning restore CS1591
     }
 }

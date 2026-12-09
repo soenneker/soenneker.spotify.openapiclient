@@ -8,39 +8,48 @@ using System;
 namespace Soenneker.Spotify.OpenApiClient.Models
 {
     /// <summary>
-    /// Information about the track or episode.
+    /// Composed type wrapper for classes <see cref="global::Soenneker.Spotify.OpenApiClient.Models.EpisodeObject"/>, <see cref="global::Soenneker.Spotify.OpenApiClient.Models.LocalTrackObject"/>, <see cref="global::Soenneker.Spotify.OpenApiClient.Models.PlaylistCatalogTrackObject"/>, <see cref="global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItemMember1"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class PlaylistTrackObjectItem : IAdditionalDataHolder, IParsable
-    , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
-        // Track explicitly assigned nulls separately from absent properties.
-        private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
+    public partial class PlaylistTrackObjectItem : IComposedTypeWrapper, IParsable
+    , global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder {
+        // Preserve ambiguous union payloads without inventing a discriminator.
+        /// <summary>The complete payload when no unique typed union branch can be selected.</summary>
+        public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
+        public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
 
-        public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
-        {
-            if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
-            else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
-        }
-
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The type property</summary>
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Spotify.OpenApiClient.Models.EpisodeObject"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private string? _explicitNullValueType = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.EpisodeObject? EpisodeObject { get; set; }
 #nullable restore
 #else
-        public string Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private string _explicitNullValueType = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.EpisodeObject EpisodeObject { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItem"/> and sets the default values.
-        /// </summary>
-        public PlaylistTrackObjectItem()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Spotify.OpenApiClient.Models.LocalTrackObject"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Spotify.OpenApiClient.Models.LocalTrackObject? LocalTrackObject { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Spotify.OpenApiClient.Models.LocalTrackObject LocalTrackObject { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Spotify.OpenApiClient.Models.PlaylistCatalogTrackObject"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Spotify.OpenApiClient.Models.PlaylistCatalogTrackObject? PlaylistCatalogTrackObject { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Spotify.OpenApiClient.Models.PlaylistCatalogTrackObject PlaylistCatalogTrackObject { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItemMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItemMember1? PlaylistTrackObjectItemMember1 { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItemMember1 PlaylistTrackObjectItemMember1 { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -49,13 +58,36 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         public static global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItem CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            var mappingValue = parseNode.GetChildNode("type")?.GetStringValue();
-            return mappingValue switch
+            var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+            var result = new global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItem();
+            if("EpisodeObject".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
-                "episode" => new global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItemEpisodeObject(),
-                "track" => new global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItemOneOf1Variant(),
-                _ => new global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItem(),
-            };
+                
+            }
+            else if("LocalTrackObject".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("PlaylistCatalogTrackObject".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            
+            var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema916(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema556(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema454(unionPayload) } : null;
+            bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
+            bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
+            bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
+            int matchingUnionBranches = 0;
+            if (matchesUnionBranch0 != false) matchingUnionBranches++;
+            if (matchesUnionBranch1 != false) matchingUnionBranches++;
+            if (matchesUnionBranch2 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.EpisodeObject == null && result.LocalTrackObject == null && result.PlaylistCatalogTrackObject == null && result.PlaylistTrackObjectItemMember1 == null;
+            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.PlaylistCatalogTrackObject = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Spotify.OpenApiClient.Models.PlaylistCatalogTrackObject(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.LocalTrackObject = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Spotify.OpenApiClient.Models.LocalTrackObject(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.EpisodeObject = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Spotify.OpenApiClient.Models.EpisodeObject(), parseNode);
+            if (result.EpisodeObject == null && result.LocalTrackObject == null && result.PlaylistCatalogTrackObject == null && result.PlaylistTrackObjectItemMember1 == null) result.UnrecognizedValue = unionPayload;
+return result;
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -63,10 +95,25 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
+
+            if(EpisodeObject != null)
             {
-                { "type", n => { Type = n.GetStringValue(); } },
-            };
+                return EpisodeObject.GetFieldDeserializers();
+            }
+            else if(LocalTrackObject != null)
+            {
+                return LocalTrackObject.GetFieldDeserializers();
+            }
+            else if(PlaylistCatalogTrackObject != null)
+            {
+                return PlaylistCatalogTrackObject.GetFieldDeserializers();
+            }
+            else if(PlaylistTrackObjectItemMember1 != null)
+            {
+                return PlaylistTrackObjectItemMember1.GetFieldDeserializers();
+            }
+            return new Dictionary<string, Action<IParseNode>>();
         }
         /// <summary>
         /// Serializes information the current object
@@ -74,10 +121,38 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <param name="writer">Serialization writer to use to serialize this model</param>
         public virtual void Serialize(ISerializationWriter writer)
         {
+            if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
+            if (EpisodeObject == null && LocalTrackObject == null && PlaylistCatalogTrackObject == null && PlaylistTrackObjectItemMember1 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            int selectedUnionBranches = 0;
+            if (EpisodeObject != null) selectedUnionBranches++;
+            if (LocalTrackObject != null) selectedUnionBranches++;
+            if (PlaylistCatalogTrackObject != null) selectedUnionBranches++;
+            if (PlaylistTrackObjectItemMember1 != null) selectedUnionBranches++;
+            if (EpisodeObject != null && selectedUnionBranches == 1) { if (EpisodeObject is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, EpisodeObject); return; }
+            if (LocalTrackObject != null && selectedUnionBranches == 1) { if (LocalTrackObject is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, LocalTrackObject); return; }
+            if (PlaylistCatalogTrackObject != null && selectedUnionBranches == 1) { if (PlaylistCatalogTrackObject is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, PlaylistCatalogTrackObject); return; }
+
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("type", Type);
-            if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
-            writer.WriteAdditionalData(AdditionalData);
+            if(EpisodeObject != null)
+            {
+                if (EpisodeObject is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.EpisodeObject>(null, EpisodeObject);
+            }
+            else if(LocalTrackObject != null)
+            {
+                if (LocalTrackObject is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.LocalTrackObject>(null, LocalTrackObject);
+            }
+            else if(PlaylistCatalogTrackObject != null)
+            {
+                if (PlaylistCatalogTrackObject is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistCatalogTrackObject>(null, PlaylistCatalogTrackObject);
+            }
+            else if(PlaylistTrackObjectItemMember1 != null)
+            {
+                if (PlaylistTrackObjectItemMember1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistTrackObjectItemMember1>(null, PlaylistTrackObjectItemMember1);
+            }
         }
     }
 }

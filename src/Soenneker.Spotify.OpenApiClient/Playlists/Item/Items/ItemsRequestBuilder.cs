@@ -65,7 +65,7 @@ namespace Soenneker.Spotify.OpenApiClient.Playlists.Item.Items
             return await RequestAdapter.SendAsync<global::Soenneker.Spotify.OpenApiClient.Models.PlaylistSnapshotIdResponse>(requestInfo, global::Soenneker.Spotify.OpenApiClient.Models.PlaylistSnapshotIdResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get full details of the items of a playlist owned by a Spotify user.**Note**: This endpoint is only accessible for playlists owned by the current user or playlists the user is a collaborator of. A `403 Forbidden` status code will be returned if the user is neither the owner nor a collaborator of the playlist.
+        /// Get full details of the items of a playlist owned by a Spotify user.Spotify-owned editorial playlists return `404 Not Found`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Spotify.OpenApiClient.Models.PagingPlaylistTrackObject"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -178,7 +178,7 @@ namespace Soenneker.Spotify.OpenApiClient.Playlists.Item.Items
             return requestInfo;
         }
         /// <summary>
-        /// Get full details of the items of a playlist owned by a Spotify user.**Note**: This endpoint is only accessible for playlists owned by the current user or playlists the user is a collaborator of. A `403 Forbidden` status code will be returned if the user is neither the owner nor a collaborator of the playlist.
+        /// Get full details of the items of a playlist owned by a Spotify user.Spotify-owned editorial playlists return `404 Not Found`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -250,7 +250,7 @@ namespace Soenneker.Spotify.OpenApiClient.Playlists.Item.Items
             return new global::Soenneker.Spotify.OpenApiClient.Playlists.Item.Items.ItemsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get full details of the items of a playlist owned by a Spotify user.**Note**: This endpoint is only accessible for playlists owned by the current user or playlists the user is a collaborator of. A `403 Forbidden` status code will be returned if the user is neither the owner nor a collaborator of the playlist.
+        /// Get full details of the items of a playlist owned by a Spotify user.Spotify-owned editorial playlists return `404 Not Found`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ItemsRequestBuilderGetQueryParameters 

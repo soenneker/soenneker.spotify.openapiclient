@@ -40,7 +40,7 @@ namespace Soenneker.Spotify.OpenApiClient.Me.Library
         {
         }
         /// <summary>
-        /// Remove one or more items from the current user&apos;s library. Accepts Spotify URIs for tracks, albums, episodes, shows, audiobooks, users, and playlists.
+        /// Remove one or more items from the current user&apos;s library. Tracks, albums, episodes, shows, and audiobooks require `user-library-modify`; artists and users require `user-follow-modify`; playlists require `playlist-modify-public`. A mixed request requires every scope that applies to its URIs.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -71,7 +71,7 @@ namespace Soenneker.Spotify.OpenApiClient.Me.Library
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Add one or more items to the current user&apos;s library. Accepts Spotify URIs for tracks, albums, episodes, shows, audiobooks, users, and playlists.
+        /// Add one or more items to the current user&apos;s library. Tracks, albums, episodes, shows, and audiobooks require `user-library-modify`; artists and users require `user-follow-modify`; playlists require `playlist-modify-public`. A mixed request requires every scope that applies to its URIs.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -102,7 +102,7 @@ namespace Soenneker.Spotify.OpenApiClient.Me.Library
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Remove one or more items from the current user&apos;s library. Accepts Spotify URIs for tracks, albums, episodes, shows, audiobooks, users, and playlists.
+        /// Remove one or more items from the current user&apos;s library. Tracks, albums, episodes, shows, and audiobooks require `user-library-modify`; artists and users require `user-follow-modify`; playlists require `playlist-modify-public`. A mixed request requires every scope that applies to its URIs.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -121,7 +121,7 @@ namespace Soenneker.Spotify.OpenApiClient.Me.Library
             return requestInfo;
         }
         /// <summary>
-        /// Add one or more items to the current user&apos;s library. Accepts Spotify URIs for tracks, albums, episodes, shows, audiobooks, users, and playlists.
+        /// Add one or more items to the current user&apos;s library. Tracks, albums, episodes, shows, and audiobooks require `user-library-modify`; artists and users require `user-follow-modify`; playlists require `playlist-modify-public`. A mixed request requires every scope that applies to its URIs.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -149,7 +149,7 @@ namespace Soenneker.Spotify.OpenApiClient.Me.Library
             return new global::Soenneker.Spotify.OpenApiClient.Me.Library.LibraryRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Remove one or more items from the current user&apos;s library. Accepts Spotify URIs for tracks, albums, episodes, shows, audiobooks, users, and playlists.
+        /// Remove one or more items from the current user&apos;s library. Tracks, albums, episodes, shows, and audiobooks require `user-library-modify`; artists and users require `user-follow-modify`; playlists require `playlist-modify-public`. A mixed request requires every scope that applies to its URIs.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class LibraryRequestBuilderDeleteQueryParameters 
@@ -169,7 +169,7 @@ namespace Soenneker.Spotify.OpenApiClient.Me.Library
 #endif
         }
         /// <summary>
-        /// Add one or more items to the current user&apos;s library. Accepts Spotify URIs for tracks, albums, episodes, shows, audiobooks, users, and playlists.
+        /// Add one or more items to the current user&apos;s library. Tracks, albums, episodes, shows, and audiobooks require `user-library-modify`; artists and users require `user-follow-modify`; playlists require `playlist-modify-public`. A mixed request requires every scope that applies to its URIs.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class LibraryRequestBuilderPutQueryParameters 

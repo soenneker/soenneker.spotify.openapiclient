@@ -19,8 +19,6 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("audiobook") is null) { _explicitNullValueAudiobook = default!; _explicitNullProperties?.Remove("audiobook"); }
             else if (parseNode.GetChildNode("audiobook") is { } nullNodeAudiobook && nullNodeAudiobook.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Audiobook = null;
-            if (parseNode.GetChildNode("audio_preview_url") is null) { _explicitNullValueAudioPreviewUrl = default!; _explicitNullProperties?.Remove("audio_preview_url"); }
-            else if (parseNode.GetChildNode("audio_preview_url") is { } nullNodeAudioPreviewUrl && nullNodeAudioPreviewUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AudioPreviewUrl = null;
             if (parseNode.GetChildNode("available_markets") is null) { _explicitNullValueAvailableMarkets = default!; _explicitNullProperties?.Remove("available_markets"); }
             else if (parseNode.GetChildNode("available_markets") is { } nullNodeAvailableMarkets && nullNodeAvailableMarkets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AvailableMarkets = null;
             if (parseNode.GetChildNode("chapter_number") is null) { _explicitNullValueChapterNumber = default!; _explicitNullProperties?.Remove("chapter_number"); }
@@ -72,17 +70,6 @@ namespace Soenneker.Spotify.OpenApiClient.Models
 #else
         public global::Soenneker.Spotify.OpenApiClient.Models.ChapterObjectAllOf2Audiobook Audiobook { get => _explicitNullValueAudiobook; set { _explicitNullValueAudiobook = value; AdditionalData?.Remove("audiobook"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("audiobook"); else _explicitNullProperties?.Remove("audiobook"); } }
         private global::Soenneker.Spotify.OpenApiClient.Models.ChapterObjectAllOf2Audiobook _explicitNullValueAudiobook = default!;
-#endif
-        /// <summary>A URL to a 30 second preview (MP3 format) of the chapter. `null` if not available.</summary>
-        [Obsolete("")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AudioPreviewUrl { get => _explicitNullValueAudioPreviewUrl; set { _explicitNullValueAudioPreviewUrl = value; AdditionalData?.Remove("audio_preview_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("audio_preview_url"); else _explicitNullProperties?.Remove("audio_preview_url"); } }
-        private string? _explicitNullValueAudioPreviewUrl = default!;
-#nullable restore
-#else
-        public string AudioPreviewUrl { get => _explicitNullValueAudioPreviewUrl; set { _explicitNullValueAudioPreviewUrl = value; AdditionalData?.Remove("audio_preview_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("audio_preview_url"); else _explicitNullProperties?.Remove("audio_preview_url"); } }
-        private string _explicitNullValueAudioPreviewUrl = default!;
 #endif
         /// <summary>A list of the countries in which the chapter can be played, identified by their [ISO 3166-1 alpha-2](http://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.</summary>
         [Obsolete("")]
@@ -221,8 +208,8 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         private global::Soenneker.Spotify.OpenApiClient.Models.ChapterBaseResumePoint _explicitNullValueResumePoint = default!;
 #endif
         /// <summary>The object type.</summary>
-        public global::Soenneker.Spotify.OpenApiClient.Models.EpisodeType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.EpisodeType? _explicitNullValueType = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.ChapterType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.ChapterType? _explicitNullValueType = default!;
         /// <summary>The [Spotify URI](/documentation/web-api/concepts/spotify-uris-ids) for the chapter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -256,9 +243,8 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(21)
+            return new Dictionary<string, Action<IParseNode>>(20)
             {
-                { "audio_preview_url", n => { AudioPreviewUrl = n.GetStringValue(); } },
                 { "audiobook", n => { Audiobook = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.ChapterObjectAllOf2Audiobook>(global::Soenneker.Spotify.OpenApiClient.Models.ChapterObjectAllOf2Audiobook.CreateFromDiscriminatorValue); } },
                 { "available_markets", n => { AvailableMarkets = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "chapter_number", n => { ChapterNumber = n.GetIntValue(); } },
@@ -277,7 +263,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
                 { "release_date_precision", n => { var parsed = n.GetEnumValue<global::Soenneker.Spotify.OpenApiClient.Models.ChapterObjectReleaseDatePrecision>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueReleaseDatePrecision = default; _explicitNullProperties?.Remove("release_date_precision"); AdditionalData["release_date_precision"] = unknown; } else { ReleaseDatePrecision = parsed; AdditionalData.Remove("release_date_precision"); } } },
                 { "restrictions", n => { Restrictions = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.ChapterBaseRestrictions>(global::Soenneker.Spotify.OpenApiClient.Models.ChapterBaseRestrictions.CreateFromDiscriminatorValue); } },
                 { "resume_point", n => { ResumePoint = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.ChapterBaseResumePoint>(global::Soenneker.Spotify.OpenApiClient.Models.ChapterBaseResumePoint.CreateFromDiscriminatorValue); } },
-                { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.Spotify.OpenApiClient.Models.EpisodeType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
+                { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.Spotify.OpenApiClient.Models.ChapterType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
                 { "uri", n => { Uri = n.GetStringValue(); } },
             };
         }
@@ -289,7 +275,6 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.ChapterObjectAllOf2Audiobook>("audiobook", Audiobook);
-            writer.WriteStringValue("audio_preview_url", AudioPreviewUrl);
             writer.WriteCollectionOfPrimitiveValues<string>("available_markets", AvailableMarkets);
             writer.WriteIntValue("chapter_number", ChapterNumber);
             writer.WriteStringValue("description", Description);
@@ -307,7 +292,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Spotify.OpenApiClient.Models.ChapterObjectReleaseDatePrecision>("release_date_precision", ReleaseDatePrecision);
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.ChapterBaseRestrictions>("restrictions", Restrictions);
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.ChapterBaseResumePoint>("resume_point", ResumePoint);
-            writer.WriteEnumValue<global::Soenneker.Spotify.OpenApiClient.Models.EpisodeType>("type", Type);
+            writer.WriteEnumValue<global::Soenneker.Spotify.OpenApiClient.Models.ChapterType>("type", Type);
             writer.WriteStringValue("uri", Uri);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

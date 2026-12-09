@@ -63,7 +63,7 @@ namespace Soenneker.Spotify.OpenApiClient.Me.Playlists
             return await RequestAdapter.SendAsync<global::Soenneker.Spotify.OpenApiClient.Models.PagingPlaylistObject>(requestInfo, global::Soenneker.Spotify.OpenApiClient.Models.PagingPlaylistObject.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a playlist for the current Spotify user. (The playlist will be empty untilyou [add tracks](/documentation/web-api/reference/add-tracks-to-playlist).)Each user is generally limited to a maximum of 11000 playlists.
+        /// Create a playlist for the current Spotify user. (The playlist will be empty untilyou [add tracks](/documentation/web-api/reference/add-items-to-playlist).)Each user is generally limited to a maximum of 11000 playlists.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Spotify.OpenApiClient.Models.PlaylistObject"/></returns>
         /// <param name="body">The request body</param>
@@ -113,7 +113,7 @@ namespace Soenneker.Spotify.OpenApiClient.Me.Playlists
             return requestInfo;
         }
         /// <summary>
-        /// Create a playlist for the current Spotify user. (The playlist will be empty untilyou [add tracks](/documentation/web-api/reference/add-tracks-to-playlist).)Each user is generally limited to a maximum of 11000 playlists.
+        /// Create a playlist for the current Spotify user. (The playlist will be empty untilyou [add tracks](/documentation/web-api/reference/add-items-to-playlist).)Each user is generally limited to a maximum of 11000 playlists.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -23,6 +23,8 @@ namespace Soenneker.Spotify.OpenApiClient.Models
             else if (parseNode.GetChildNode("artists") is { } nullNodeArtists && nullNodeArtists.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Artists = null;
             if (parseNode.GetChildNode("audiobooks") is null) { _explicitNullValueAudiobooks = default!; _explicitNullProperties?.Remove("audiobooks"); }
             else if (parseNode.GetChildNode("audiobooks") is { } nullNodeAudiobooks && nullNodeAudiobooks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Audiobooks = null;
+            if (parseNode.GetChildNode("best_match") is null) { _explicitNullValueBestMatch = default!; _explicitNullProperties?.Remove("best_match"); }
+            else if (parseNode.GetChildNode("best_match") is { } nullNodeBestMatch && nullNodeBestMatch.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BestMatch = null;
             if (parseNode.GetChildNode("episodes") is null) { _explicitNullValueEpisodes = default!; _explicitNullProperties?.Remove("episodes"); }
             else if (parseNode.GetChildNode("episodes") is { } nullNodeEpisodes && nullNodeEpisodes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Episodes = null;
             if (parseNode.GetChildNode("playlists") is null) { _explicitNullValuePlaylists = default!; _explicitNullProperties?.Remove("playlists"); }
@@ -64,6 +66,16 @@ namespace Soenneker.Spotify.OpenApiClient.Models
 #else
         public global::Soenneker.Spotify.OpenApiClient.Models.PagingSimplifiedAudiobookObject Audiobooks { get => _explicitNullValueAudiobooks; set { _explicitNullValueAudiobooks = value; AdditionalData?.Remove("audiobooks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("audiobooks"); else _explicitNullProperties?.Remove("audiobooks"); } }
         private global::Soenneker.Spotify.OpenApiClient.Models.PagingSimplifiedAudiobookObject _explicitNullValueAudiobooks = default!;
+#endif
+        /// <summary>When `best_match=true`, returns at most one item matching the query across all requested item types.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Spotify.OpenApiClient.Models.SearchItemsResponseBestMatch? BestMatch { get => _explicitNullValueBestMatch; set { _explicitNullValueBestMatch = value; AdditionalData?.Remove("best_match"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("best_match"); else _explicitNullProperties?.Remove("best_match"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.SearchItemsResponseBestMatch? _explicitNullValueBestMatch = default!;
+#nullable restore
+#else
+        public global::Soenneker.Spotify.OpenApiClient.Models.SearchItemsResponseBestMatch BestMatch { get => _explicitNullValueBestMatch; set { _explicitNullValueBestMatch = value; AdditionalData?.Remove("best_match"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("best_match"); else _explicitNullProperties?.Remove("best_match"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.SearchItemsResponseBestMatch _explicitNullValueBestMatch = default!;
 #endif
         /// <summary>The episodes property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -128,11 +140,12 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "albums", n => { Albums = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PagingSimplifiedAlbumObject>(global::Soenneker.Spotify.OpenApiClient.Models.PagingSimplifiedAlbumObject.CreateFromDiscriminatorValue); } },
                 { "artists", n => { Artists = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PagingArtistObject>(global::Soenneker.Spotify.OpenApiClient.Models.PagingArtistObject.CreateFromDiscriminatorValue); } },
                 { "audiobooks", n => { Audiobooks = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PagingSimplifiedAudiobookObject>(global::Soenneker.Spotify.OpenApiClient.Models.PagingSimplifiedAudiobookObject.CreateFromDiscriminatorValue); } },
+                { "best_match", n => { BestMatch = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.SearchItemsResponseBestMatch>(global::Soenneker.Spotify.OpenApiClient.Models.SearchItemsResponseBestMatch.CreateFromDiscriminatorValue); } },
                 { "episodes", n => { Episodes = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PagingSimplifiedEpisodeObject>(global::Soenneker.Spotify.OpenApiClient.Models.PagingSimplifiedEpisodeObject.CreateFromDiscriminatorValue); } },
                 { "playlists", n => { Playlists = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PagingPlaylistObject>(global::Soenneker.Spotify.OpenApiClient.Models.PagingPlaylistObject.CreateFromDiscriminatorValue); } },
                 { "shows", n => { Shows = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PagingSimplifiedShowObject>(global::Soenneker.Spotify.OpenApiClient.Models.PagingSimplifiedShowObject.CreateFromDiscriminatorValue); } },
@@ -149,6 +162,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PagingSimplifiedAlbumObject>("albums", Albums);
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PagingArtistObject>("artists", Artists);
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PagingSimplifiedAudiobookObject>("audiobooks", Audiobooks);
+            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.SearchItemsResponseBestMatch>("best_match", BestMatch);
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PagingSimplifiedEpisodeObject>("episodes", Episodes);
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PagingPlaylistObject>("playlists", Playlists);
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PagingSimplifiedShowObject>("shows", Shows);

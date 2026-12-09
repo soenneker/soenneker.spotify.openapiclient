@@ -27,15 +27,15 @@ namespace Soenneker.Spotify.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The context the track was played from.</summary>
+        /// <summary>The context the track was played from, or `null` if unavailable.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Spotify.OpenApiClient.Models.PlayHistoryObjectContext? Context { get => _explicitNullValueContext; set { _explicitNullValueContext = value; AdditionalData?.Remove("context"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("context"); else _explicitNullProperties?.Remove("context"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.PlayHistoryObjectContext? _explicitNullValueContext = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.ContextObject? Context { get => _explicitNullValueContext; set { _explicitNullValueContext = value; AdditionalData?.Remove("context"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("context"); else _explicitNullProperties?.Remove("context"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.ContextObject? _explicitNullValueContext = default!;
 #nullable restore
 #else
-        public global::Soenneker.Spotify.OpenApiClient.Models.PlayHistoryObjectContext Context { get => _explicitNullValueContext; set { _explicitNullValueContext = value; AdditionalData?.Remove("context"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("context"); else _explicitNullProperties?.Remove("context"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.PlayHistoryObjectContext _explicitNullValueContext = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.ContextObject Context { get => _explicitNullValueContext; set { _explicitNullValueContext = value; AdditionalData?.Remove("context"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("context"); else _explicitNullProperties?.Remove("context"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.ContextObject _explicitNullValueContext = default!;
 #endif
         /// <summary>The date and time the track was played.</summary>
         public DateTimeOffset? PlayedAt { get => _explicitNullValuePlayedAt; set { _explicitNullValuePlayedAt = value; AdditionalData?.Remove("played_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("played_at"); else _explicitNullProperties?.Remove("played_at"); } }
@@ -75,7 +75,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "context", n => { Context = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlayHistoryObjectContext>(global::Soenneker.Spotify.OpenApiClient.Models.PlayHistoryObjectContext.CreateFromDiscriminatorValue); } },
+                { "context", n => { Context = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.ContextObject>(global::Soenneker.Spotify.OpenApiClient.Models.ContextObject.CreateFromDiscriminatorValue); } },
                 { "played_at", n => { PlayedAt = n.GetDateTimeOffsetValue(); } },
                 { "track", n => { Track = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlayHistoryObjectTrack>(global::Soenneker.Spotify.OpenApiClient.Models.PlayHistoryObjectTrack.CreateFromDiscriminatorValue); } },
             };
@@ -87,7 +87,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlayHistoryObjectContext>("context", Context);
+            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.ContextObject>("context", Context);
             writer.WriteDateTimeOffsetValue("played_at", PlayedAt);
             writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.PlayHistoryObjectTrack>("track", Track);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

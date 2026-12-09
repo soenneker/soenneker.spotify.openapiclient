@@ -22,7 +22,7 @@ namespace Soenneker.Spotify.OpenApiClient.Me.Player.RecentlyPlayed
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RecentlyPlayedRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/me/player/recently-played{?after*,before*,limit*}", pathParameters)
+        public RecentlyPlayedRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/me/player/recently-played{?after*,before*,limit*,market*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Spotify.OpenApiClient.Me.Player.RecentlyPlayed
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RecentlyPlayedRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/me/player/recently-played{?after*,before*,limit*}", rawUrl)
+        public RecentlyPlayedRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/me/player/recently-played{?after*,before*,limit*,market*}", rawUrl)
         {
         }
         /// <summary>
@@ -108,6 +108,19 @@ namespace Soenneker.Spotify.OpenApiClient.Me.Player.RecentlyPlayed
             [QueryParameter("limit")]
             public int? Limit { get; set; }
             #pragma warning restore CS1591
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            #pragma warning disable CS1591
+            [QueryParameter("market")]
+            public string? Market { get; set; }
+            #pragma warning restore CS1591
+#nullable restore
+#else
+            #pragma warning disable CS1591
+            [QueryParameter("market")]
+            public string Market { get; set; }
+            #pragma warning restore CS1591
+#endif
         }
     }
 }

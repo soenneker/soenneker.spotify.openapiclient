@@ -10,6 +10,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
     /// <summary>
     /// Known external IDs for the album.
     /// </summary>
+    [Obsolete("")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AlbumObjectAllOf2ExternalIds : IAdditionalDataHolder, IParsable
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {

@@ -41,14 +41,8 @@ namespace Soenneker.Spotify.OpenApiClient.Models
             else if (parseNode.GetChildNode("is_local") is { } nullNodeIsLocal && nullNodeIsLocal.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsLocal = null;
             if (parseNode.GetChildNode("is_playable") is null) { _explicitNullValueIsPlayable = default!; _explicitNullProperties?.Remove("is_playable"); }
             else if (parseNode.GetChildNode("is_playable") is { } nullNodeIsPlayable && nullNodeIsPlayable.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsPlayable = null;
-            if (parseNode.GetChildNode("linked_from") is null) { _explicitNullValueLinkedFrom = default!; _explicitNullProperties?.Remove("linked_from"); }
-            else if (parseNode.GetChildNode("linked_from") is { } nullNodeLinkedFrom && nullNodeLinkedFrom.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LinkedFrom = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
-            if (parseNode.GetChildNode("popularity") is null) { _explicitNullValuePopularity = default!; _explicitNullProperties?.Remove("popularity"); }
-            else if (parseNode.GetChildNode("popularity") is { } nullNodePopularity && nullNodePopularity.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Popularity = null;
-            if (parseNode.GetChildNode("preview_url") is null) { _explicitNullValuePreviewUrl = default!; _explicitNullProperties?.Remove("preview_url"); }
-            else if (parseNode.GetChildNode("preview_url") is { } nullNodePreviewUrl && nullNodePreviewUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviewUrl = null;
             if (parseNode.GetChildNode("restrictions") is null) { _explicitNullValueRestrictions = default!; _explicitNullProperties?.Remove("restrictions"); }
             else if (parseNode.GetChildNode("restrictions") is { } nullNodeRestrictions && nullNodeRestrictions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Restrictions = null;
             if (parseNode.GetChildNode("track_number") is null) { _explicitNullValueTrackNumber = default!; _explicitNullProperties?.Remove("track_number"); }
@@ -64,12 +58,12 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <summary>The album on which the track appears. The album object includes a link in `href` to full information about the album.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectAlbum? Album { get => _explicitNullValueAlbum; set { _explicitNullValueAlbum = value; AdditionalData?.Remove("album"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("album"); else _explicitNullProperties?.Remove("album"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectAlbum? _explicitNullValueAlbum = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectAllOf1Album? Album { get => _explicitNullValueAlbum; set { _explicitNullValueAlbum = value; AdditionalData?.Remove("album"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("album"); else _explicitNullProperties?.Remove("album"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectAllOf1Album? _explicitNullValueAlbum = default!;
 #nullable restore
 #else
-        public global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectAlbum Album { get => _explicitNullValueAlbum; set { _explicitNullValueAlbum = value; AdditionalData?.Remove("album"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("album"); else _explicitNullProperties?.Remove("album"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectAlbum _explicitNullValueAlbum = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectAllOf1Album Album { get => _explicitNullValueAlbum; set { _explicitNullValueAlbum = value; AdditionalData?.Remove("album"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("album"); else _explicitNullProperties?.Remove("album"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectAllOf1Album _explicitNullValueAlbum = default!;
 #endif
         /// <summary>The artists who performed the track. Each artist object includes a link in `href` to more detailed information about the artist.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -102,24 +96,25 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         public bool? Explicit { get => _explicitNullValueExplicit; set { _explicitNullValueExplicit = value; AdditionalData?.Remove("explicit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("explicit"); else _explicitNullProperties?.Remove("explicit"); } }
         private bool? _explicitNullValueExplicit = default!;
         /// <summary>Known external IDs for the track.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectExternalIds? ExternalIds { get => _explicitNullValueExternalIds; set { _explicitNullValueExternalIds = value; AdditionalData?.Remove("external_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_ids"); else _explicitNullProperties?.Remove("external_ids"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectExternalIds? _explicitNullValueExternalIds = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseExternalIds? ExternalIds { get => _explicitNullValueExternalIds; set { _explicitNullValueExternalIds = value; AdditionalData?.Remove("external_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_ids"); else _explicitNullProperties?.Remove("external_ids"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseExternalIds? _explicitNullValueExternalIds = default!;
 #nullable restore
 #else
-        public global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectExternalIds ExternalIds { get => _explicitNullValueExternalIds; set { _explicitNullValueExternalIds = value; AdditionalData?.Remove("external_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_ids"); else _explicitNullProperties?.Remove("external_ids"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectExternalIds _explicitNullValueExternalIds = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseExternalIds ExternalIds { get => _explicitNullValueExternalIds; set { _explicitNullValueExternalIds = value; AdditionalData?.Remove("external_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_ids"); else _explicitNullProperties?.Remove("external_ids"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseExternalIds _explicitNullValueExternalIds = default!;
 #endif
         /// <summary>Known external URLs for this track.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectExternalUrls? ExternalUrls { get => _explicitNullValueExternalUrls; set { _explicitNullValueExternalUrls = value; AdditionalData?.Remove("external_urls"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_urls"); else _explicitNullProperties?.Remove("external_urls"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectExternalUrls? _explicitNullValueExternalUrls = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseExternalUrls? ExternalUrls { get => _explicitNullValueExternalUrls; set { _explicitNullValueExternalUrls = value; AdditionalData?.Remove("external_urls"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_urls"); else _explicitNullProperties?.Remove("external_urls"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseExternalUrls? _explicitNullValueExternalUrls = default!;
 #nullable restore
 #else
-        public global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectExternalUrls ExternalUrls { get => _explicitNullValueExternalUrls; set { _explicitNullValueExternalUrls = value; AdditionalData?.Remove("external_urls"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_urls"); else _explicitNullProperties?.Remove("external_urls"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectExternalUrls _explicitNullValueExternalUrls = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseExternalUrls ExternalUrls { get => _explicitNullValueExternalUrls; set { _explicitNullValueExternalUrls = value; AdditionalData?.Remove("external_urls"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_urls"); else _explicitNullProperties?.Remove("external_urls"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseExternalUrls _explicitNullValueExternalUrls = default!;
 #endif
         /// <summary>A link to the Web API endpoint providing full details of the track.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -147,17 +142,6 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <summary>Part of the response when [Track Relinking](/documentation/web-api/concepts/track-relinking) is applied. If `true`, the track is playable in the given market. Otherwise `false`.</summary>
         public bool? IsPlayable { get => _explicitNullValueIsPlayable; set { _explicitNullValueIsPlayable = value; AdditionalData?.Remove("is_playable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_playable"); else _explicitNullProperties?.Remove("is_playable"); } }
         private bool? _explicitNullValueIsPlayable = default!;
-        /// <summary>Part of the response when [Track Relinking](/documentation/web-api/concepts/track-relinking) is applied, and the requested track has been replaced with different track. The track in the `linked_from` object contains information about the originally requested track.</summary>
-        [Obsolete("")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectLinkedFromProperty? LinkedFrom { get => _explicitNullValueLinkedFrom; set { _explicitNullValueLinkedFrom = value; AdditionalData?.Remove("linked_from"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("linked_from"); else _explicitNullProperties?.Remove("linked_from"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectLinkedFromProperty? _explicitNullValueLinkedFrom = default!;
-#nullable restore
-#else
-        public global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectLinkedFromProperty LinkedFrom { get => _explicitNullValueLinkedFrom; set { _explicitNullValueLinkedFrom = value; AdditionalData?.Remove("linked_from"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("linked_from"); else _explicitNullProperties?.Remove("linked_from"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectLinkedFromProperty _explicitNullValueLinkedFrom = default!;
-#endif
         /// <summary>The name of the track.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -168,35 +152,20 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>The popularity of the track. The value will be between 0 and 100, with 100 being the most popular.&lt;br/&gt;The popularity of a track is a value between 0 and 100, with 100 being the most popular. The popularity is calculated by algorithm and is based, in the most part, on the total number of plays the track has had and how recent those plays are.&lt;br/&gt;Generally speaking, songs that are being played a lot now will have a higher popularity than songs that were played a lot in the past. Duplicate tracks (e.g. the same track from a single and an album) are rated independently. Artist and album popularity is derived mathematically from track popularity. _**Note**: the popularity value may lag actual popularity by a few days: the value is not updated in real time._</summary>
-        [Obsolete("")]
-        public int? Popularity { get => _explicitNullValuePopularity; set { _explicitNullValuePopularity = value; AdditionalData?.Remove("popularity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("popularity"); else _explicitNullProperties?.Remove("popularity"); } }
-        private int? _explicitNullValuePopularity = default!;
-        /// <summary>A link to a 30 second preview (MP3 format) of the track. Can be `null`</summary>
-        [Obsolete("")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PreviewUrl { get => _explicitNullValuePreviewUrl; set { _explicitNullValuePreviewUrl = value; AdditionalData?.Remove("preview_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preview_url"); else _explicitNullProperties?.Remove("preview_url"); } }
-        private string? _explicitNullValuePreviewUrl = default!;
-#nullable restore
-#else
-        public string PreviewUrl { get => _explicitNullValuePreviewUrl; set { _explicitNullValuePreviewUrl = value; AdditionalData?.Remove("preview_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preview_url"); else _explicitNullProperties?.Remove("preview_url"); } }
-        private string _explicitNullValuePreviewUrl = default!;
-#endif
         /// <summary>Included in the response when a content restriction is applied.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectRestrictions? Restrictions { get => _explicitNullValueRestrictions; set { _explicitNullValueRestrictions = value; AdditionalData?.Remove("restrictions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("restrictions"); else _explicitNullProperties?.Remove("restrictions"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectRestrictions? _explicitNullValueRestrictions = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseRestrictions? Restrictions { get => _explicitNullValueRestrictions; set { _explicitNullValueRestrictions = value; AdditionalData?.Remove("restrictions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("restrictions"); else _explicitNullProperties?.Remove("restrictions"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseRestrictions? _explicitNullValueRestrictions = default!;
 #nullable restore
 #else
-        public global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectRestrictions Restrictions { get => _explicitNullValueRestrictions; set { _explicitNullValueRestrictions = value; AdditionalData?.Remove("restrictions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("restrictions"); else _explicitNullProperties?.Remove("restrictions"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectRestrictions _explicitNullValueRestrictions = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseRestrictions Restrictions { get => _explicitNullValueRestrictions; set { _explicitNullValueRestrictions = value; AdditionalData?.Remove("restrictions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("restrictions"); else _explicitNullProperties?.Remove("restrictions"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseRestrictions _explicitNullValueRestrictions = default!;
 #endif
         /// <summary>The number of the track. If an album has several discs, the track number is the number on the specified disc.</summary>
         public int? TrackNumber { get => _explicitNullValueTrackNumber; set { _explicitNullValueTrackNumber = value; AdditionalData?.Remove("track_number"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("track_number"); else _explicitNullProperties?.Remove("track_number"); } }
         private int? _explicitNullValueTrackNumber = default!;
-        /// <summary>The object type: &quot;track&quot;.</summary>
+        /// <summary>The type property</summary>
         public global::Soenneker.Spotify.OpenApiClient.Models.TrackType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.Spotify.OpenApiClient.Models.TrackType? _explicitNullValueType = default!;
         /// <summary>The [Spotify URI](/documentation/web-api/concepts/spotify-uris-ids) for the track.</summary>
@@ -232,25 +201,22 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(20)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
-                { "album", n => { Album = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectAlbum>(global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectAlbum.CreateFromDiscriminatorValue); } },
+                { "album", n => { Album = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectAllOf1Album>(global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectAllOf1Album.CreateFromDiscriminatorValue); } },
                 { "artists", n => { Artists = n.GetCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedArtistObject>(global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedArtistObject.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "available_markets", n => { AvailableMarkets = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "disc_number", n => { DiscNumber = n.GetIntValue(); } },
                 { "duration_ms", n => { DurationMs = n.GetIntValue(); } },
                 { "explicit", n => { Explicit = n.GetBoolValue(); } },
-                { "external_ids", n => { ExternalIds = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectExternalIds>(global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectExternalIds.CreateFromDiscriminatorValue); } },
-                { "external_urls", n => { ExternalUrls = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectExternalUrls>(global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectExternalUrls.CreateFromDiscriminatorValue); } },
+                { "external_ids", n => { ExternalIds = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseExternalIds>(global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseExternalIds.CreateFromDiscriminatorValue); } },
+                { "external_urls", n => { ExternalUrls = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseExternalUrls>(global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseExternalUrls.CreateFromDiscriminatorValue); } },
                 { "href", n => { Href = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "is_local", n => { IsLocal = n.GetBoolValue(); } },
                 { "is_playable", n => { IsPlayable = n.GetBoolValue(); } },
-                { "linked_from", n => { LinkedFrom = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectLinkedFromProperty>(global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectLinkedFromProperty.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "popularity", n => { Popularity = n.GetIntValue(); } },
-                { "preview_url", n => { PreviewUrl = n.GetStringValue(); } },
-                { "restrictions", n => { Restrictions = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectRestrictions>(global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectRestrictions.CreateFromDiscriminatorValue); } },
+                { "restrictions", n => { Restrictions = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseRestrictions>(global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseRestrictions.CreateFromDiscriminatorValue); } },
                 { "track_number", n => { TrackNumber = n.GetIntValue(); } },
                 { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
                 { "uri", n => { Uri = n.GetStringValue(); } },
@@ -263,23 +229,20 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectAlbum>("album", Album);
+            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectAllOf1Album>("album", Album);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedArtistObject>("artists", Artists);
             writer.WriteCollectionOfPrimitiveValues<string>("available_markets", AvailableMarkets);
             writer.WriteIntValue("disc_number", DiscNumber);
             writer.WriteIntValue("duration_ms", DurationMs);
             writer.WriteBoolValue("explicit", Explicit);
-            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectExternalIds>("external_ids", ExternalIds);
-            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectExternalUrls>("external_urls", ExternalUrls);
+            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseExternalIds>("external_ids", ExternalIds);
+            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseExternalUrls>("external_urls", ExternalUrls);
             writer.WriteStringValue("href", Href);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("is_local", IsLocal);
             writer.WriteBoolValue("is_playable", IsPlayable);
-            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectLinkedFromProperty>("linked_from", LinkedFrom);
             writer.WriteStringValue("name", Name);
-            writer.WriteIntValue("popularity", Popularity);
-            writer.WriteStringValue("preview_url", PreviewUrl);
-            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackObjectRestrictions>("restrictions", Restrictions);
+            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackBaseRestrictions>("restrictions", Restrictions);
             writer.WriteIntValue("track_number", TrackNumber);
             writer.WriteEnumValue<global::Soenneker.Spotify.OpenApiClient.Models.TrackType>("type", Type);
             writer.WriteStringValue("uri", Uri);

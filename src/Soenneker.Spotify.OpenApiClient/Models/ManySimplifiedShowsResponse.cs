@@ -26,12 +26,12 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <summary>The shows property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedShowObject>? Shows { get => _explicitNullValueShows; set { _explicitNullValueShows = value; AdditionalData?.Remove("shows"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shows"); else _explicitNullProperties?.Remove("shows"); } }
-        private List<global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedShowObject>? _explicitNullValueShows = default!;
+        public List<global::Soenneker.Spotify.OpenApiClient.Models.ManySimplifiedShowsResponseShowsItem>? Shows { get => _explicitNullValueShows; set { _explicitNullValueShows = value; AdditionalData?.Remove("shows"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shows"); else _explicitNullProperties?.Remove("shows"); } }
+        private List<global::Soenneker.Spotify.OpenApiClient.Models.ManySimplifiedShowsResponseShowsItem>? _explicitNullValueShows = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedShowObject> Shows { get => _explicitNullValueShows; set { _explicitNullValueShows = value; AdditionalData?.Remove("shows"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shows"); else _explicitNullProperties?.Remove("shows"); } }
-        private List<global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedShowObject> _explicitNullValueShows = default!;
+        public List<global::Soenneker.Spotify.OpenApiClient.Models.ManySimplifiedShowsResponseShowsItem> Shows { get => _explicitNullValueShows; set { _explicitNullValueShows = value; AdditionalData?.Remove("shows"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shows"); else _explicitNullProperties?.Remove("shows"); } }
+        private List<global::Soenneker.Spotify.OpenApiClient.Models.ManySimplifiedShowsResponseShowsItem> _explicitNullValueShows = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Spotify.OpenApiClient.Models.ManySimplifiedShowsResponse"/> and sets the default values.
@@ -58,7 +58,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "shows", n => { Shows = n.GetCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedShowObject>(global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedShowObject.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "shows", n => { Shows = n.GetCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.ManySimplifiedShowsResponseShowsItem>(global::Soenneker.Spotify.OpenApiClient.Models.ManySimplifiedShowsResponseShowsItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -68,7 +68,7 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.SimplifiedShowObject>("shows", Shows);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Spotify.OpenApiClient.Models.ManySimplifiedShowsResponseShowsItem>("shows", Shows);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

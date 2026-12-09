@@ -35,6 +35,8 @@ namespace Soenneker.Spotify.OpenApiClient.Models
             else if (parseNode.GetChildNode("repeat_state") is { } nullNodeRepeatState && nullNodeRepeatState.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepeatState = null;
             if (parseNode.GetChildNode("shuffle_state") is null) { _explicitNullValueShuffleState = default!; _explicitNullProperties?.Remove("shuffle_state"); }
             else if (parseNode.GetChildNode("shuffle_state") is { } nullNodeShuffleState && nullNodeShuffleState.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ShuffleState = null;
+            if (parseNode.GetChildNode("smart_shuffle") is null) { _explicitNullValueSmartShuffle = default!; _explicitNullProperties?.Remove("smart_shuffle"); }
+            else if (parseNode.GetChildNode("smart_shuffle") is { } nullNodeSmartShuffle && nullNodeSmartShuffle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SmartShuffle = null;
             if (parseNode.GetChildNode("timestamp") is null) { _explicitNullValueTimestamp = default!; _explicitNullProperties?.Remove("timestamp"); }
             else if (parseNode.GetChildNode("timestamp") is { } nullNodeTimestamp && nullNodeTimestamp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Timestamp = null;
         }
@@ -42,24 +44,24 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <summary>Allows to update the user interface based on which playback actions are available within the current context.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectActions? Actions { get => _explicitNullValueActions; set { _explicitNullValueActions = value; AdditionalData?.Remove("actions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actions"); else _explicitNullProperties?.Remove("actions"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectActions? _explicitNullValueActions = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingItemObjectActions? Actions { get => _explicitNullValueActions; set { _explicitNullValueActions = value; AdditionalData?.Remove("actions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actions"); else _explicitNullProperties?.Remove("actions"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingItemObjectActions? _explicitNullValueActions = default!;
 #nullable restore
 #else
-        public global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectActions Actions { get => _explicitNullValueActions; set { _explicitNullValueActions = value; AdditionalData?.Remove("actions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actions"); else _explicitNullProperties?.Remove("actions"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectActions _explicitNullValueActions = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingItemObjectActions Actions { get => _explicitNullValueActions; set { _explicitNullValueActions = value; AdditionalData?.Remove("actions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actions"); else _explicitNullProperties?.Remove("actions"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingItemObjectActions _explicitNullValueActions = default!;
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>A Context Object. Can be `null`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectContext? Context { get => _explicitNullValueContext; set { _explicitNullValueContext = value; AdditionalData?.Remove("context"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("context"); else _explicitNullProperties?.Remove("context"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectContext? _explicitNullValueContext = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.ContextObject? Context { get => _explicitNullValueContext; set { _explicitNullValueContext = value; AdditionalData?.Remove("context"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("context"); else _explicitNullProperties?.Remove("context"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.ContextObject? _explicitNullValueContext = default!;
 #nullable restore
 #else
-        public global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectContext Context { get => _explicitNullValueContext; set { _explicitNullValueContext = value; AdditionalData?.Remove("context"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("context"); else _explicitNullProperties?.Remove("context"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectContext _explicitNullValueContext = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.ContextObject Context { get => _explicitNullValueContext; set { _explicitNullValueContext = value; AdditionalData?.Remove("context"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("context"); else _explicitNullProperties?.Remove("context"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.ContextObject _explicitNullValueContext = default!;
 #endif
         /// <summary>The object type of the currently playing item. Can be one of `track`, `episode`, `ad` or `unknown`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -74,12 +76,12 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <summary>The device that is currently active.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectDevice? Device { get => _explicitNullValueDevice; set { _explicitNullValueDevice = value; AdditionalData?.Remove("device"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("device"); else _explicitNullProperties?.Remove("device"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectDevice? _explicitNullValueDevice = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectAllOf2Device? Device { get => _explicitNullValueDevice; set { _explicitNullValueDevice = value; AdditionalData?.Remove("device"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("device"); else _explicitNullProperties?.Remove("device"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectAllOf2Device? _explicitNullValueDevice = default!;
 #nullable restore
 #else
-        public global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectDevice Device { get => _explicitNullValueDevice; set { _explicitNullValueDevice = value; AdditionalData?.Remove("device"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("device"); else _explicitNullProperties?.Remove("device"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectDevice _explicitNullValueDevice = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectAllOf2Device Device { get => _explicitNullValueDevice; set { _explicitNullValueDevice = value; AdditionalData?.Remove("device"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("device"); else _explicitNullProperties?.Remove("device"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectAllOf2Device _explicitNullValueDevice = default!;
 #endif
         /// <summary>If something is currently playing, return `true`.</summary>
         public bool? IsPlaying { get => _explicitNullValueIsPlaying; set { _explicitNullValueIsPlaying = value; AdditionalData?.Remove("is_playing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_playing"); else _explicitNullProperties?.Remove("is_playing"); } }
@@ -87,12 +89,12 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <summary>The currently playing track or episode. Can be `null`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectItem? Item { get => _explicitNullValueItem; set { _explicitNullValueItem = value; AdditionalData?.Remove("item"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("item"); else _explicitNullProperties?.Remove("item"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectItem? _explicitNullValueItem = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingItemObjectItem? Item { get => _explicitNullValueItem; set { _explicitNullValueItem = value; AdditionalData?.Remove("item"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("item"); else _explicitNullProperties?.Remove("item"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingItemObjectItem? _explicitNullValueItem = default!;
 #nullable restore
 #else
-        public global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectItem Item { get => _explicitNullValueItem; set { _explicitNullValueItem = value; AdditionalData?.Remove("item"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("item"); else _explicitNullProperties?.Remove("item"); } }
-        private global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectItem _explicitNullValueItem = default!;
+        public global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingItemObjectItem Item { get => _explicitNullValueItem; set { _explicitNullValueItem = value; AdditionalData?.Remove("item"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("item"); else _explicitNullProperties?.Remove("item"); } }
+        private global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingItemObjectItem _explicitNullValueItem = default!;
 #endif
         /// <summary>Progress into the currently playing track or episode. Can be `null`.</summary>
         public int? ProgressMs { get => _explicitNullValueProgressMs; set { _explicitNullValueProgressMs = value; AdditionalData?.Remove("progress_ms"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("progress_ms"); else _explicitNullProperties?.Remove("progress_ms"); } }
@@ -110,6 +112,9 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <summary>If shuffle is on or off.</summary>
         public bool? ShuffleState { get => _explicitNullValueShuffleState; set { _explicitNullValueShuffleState = value; AdditionalData?.Remove("shuffle_state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shuffle_state"); else _explicitNullProperties?.Remove("shuffle_state"); } }
         private bool? _explicitNullValueShuffleState = default!;
+        /// <summary>Whether Smart Shuffle is on.</summary>
+        public bool? SmartShuffle { get => _explicitNullValueSmartShuffle; set { _explicitNullValueSmartShuffle = value; AdditionalData?.Remove("smart_shuffle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("smart_shuffle"); else _explicitNullProperties?.Remove("smart_shuffle"); } }
+        private bool? _explicitNullValueSmartShuffle = default!;
         /// <summary>Unix Millisecond Timestamp when playback state was last changed (play, pause, skip, scrub, new song, etc.).</summary>
         public int? Timestamp { get => _explicitNullValueTimestamp; set { _explicitNullValueTimestamp = value; AdditionalData?.Remove("timestamp"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("timestamp"); else _explicitNullProperties?.Remove("timestamp"); } }
         private int? _explicitNullValueTimestamp = default!;
@@ -136,17 +141,18 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
-                { "actions", n => { Actions = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectActions>(global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectActions.CreateFromDiscriminatorValue); } },
-                { "context", n => { Context = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectContext>(global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectContext.CreateFromDiscriminatorValue); } },
+                { "actions", n => { Actions = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingItemObjectActions>(global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingItemObjectActions.CreateFromDiscriminatorValue); } },
+                { "context", n => { Context = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.ContextObject>(global::Soenneker.Spotify.OpenApiClient.Models.ContextObject.CreateFromDiscriminatorValue); } },
                 { "currently_playing_type", n => { CurrentlyPlayingType = n.GetStringValue(); } },
-                { "device", n => { Device = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectDevice>(global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectDevice.CreateFromDiscriminatorValue); } },
+                { "device", n => { Device = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectAllOf2Device>(global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectAllOf2Device.CreateFromDiscriminatorValue); } },
                 { "is_playing", n => { IsPlaying = n.GetBoolValue(); } },
-                { "item", n => { Item = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectItem>(global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectItem.CreateFromDiscriminatorValue); } },
+                { "item", n => { Item = n.GetObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingItemObjectItem>(global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingItemObjectItem.CreateFromDiscriminatorValue); } },
                 { "progress_ms", n => { ProgressMs = n.GetIntValue(); } },
                 { "repeat_state", n => { RepeatState = n.GetStringValue(); } },
                 { "shuffle_state", n => { ShuffleState = n.GetBoolValue(); } },
+                { "smart_shuffle", n => { SmartShuffle = n.GetBoolValue(); } },
                 { "timestamp", n => { Timestamp = n.GetIntValue(); } },
             };
         }
@@ -157,15 +163,16 @@ namespace Soenneker.Spotify.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectActions>("actions", Actions);
-            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectContext>("context", Context);
+            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingItemObjectActions>("actions", Actions);
+            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.ContextObject>("context", Context);
             writer.WriteStringValue("currently_playing_type", CurrentlyPlayingType);
-            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectDevice>("device", Device);
+            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectAllOf2Device>("device", Device);
             writer.WriteBoolValue("is_playing", IsPlaying);
-            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingContextObjectItem>("item", Item);
+            writer.WriteObjectValue<global::Soenneker.Spotify.OpenApiClient.Models.CurrentlyPlayingItemObjectItem>("item", Item);
             writer.WriteIntValue("progress_ms", ProgressMs);
             writer.WriteStringValue("repeat_state", RepeatState);
             writer.WriteBoolValue("shuffle_state", ShuffleState);
+            writer.WriteBoolValue("smart_shuffle", SmartShuffle);
             writer.WriteIntValue("timestamp", Timestamp);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
