@@ -2,7 +2,7 @@
   "descriptionHash": "1C9E3B738CA7389FBE38DF8E402A10C285AC00EBF40F6C171762A3443CEDA77048D4CC2356E415E5F41BF425757B6B80F84A13F8212EC4AE24BE33D345177A65",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "SpotifyOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Spotify.OpenApiClient",
